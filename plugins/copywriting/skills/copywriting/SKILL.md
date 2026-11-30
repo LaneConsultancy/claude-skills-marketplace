@@ -29,8 +29,26 @@ The market is flooded with AI-generated "slop." High-performing copy must feel a
 
 See `references/2026-copywriting-knowledgebase.md` for landing page architecture, VSL scripting, email sequences, and B2B/B2C psychology matrix.
 
+## Read It Cold (the rule that overrides the rest)
+
+The reader has none of your context. They have not seen the brief, the data or the paragraph above. Most failed drafts are accurate and well structured and still wrong, because they were written from the brief outward instead of from the reader inward.
+
+Before writing, put four lines at the top of the copy file: who the reader is, what they did ten seconds ago (the search, the ad, its exact promise), what they already believe (including how this market has burned them), and what would confuse them or make them leave on the first screen. Then hold every line to these:
+
+- **First screen answers four questions:** whose result is this, what do you do, what's the catch I already suspect, what do I do next. Match the ad's number and words.
+- **No price on the first screen for cold paid traffic.** Result, cost per result and what it could be worth per month are fine. The fee comes after the proof, and always beside its return.
+- **Use the reader's word, not the data's word.** "Leads", not "enquiries". Check tables, charts, buttons, page titles and thank-you screens too.
+- **Every section stands alone.** No "they", "those" or "that" opening a section or sitting in a headline, subheading or call-out. Name the subject: "My client is a roofing firm in Kent." Say whose numbers they are, every time.
+- **Big type is the takeaway.** Only pull out what you want remembered. Never set a "before" figure, cost or caveat at call-out size.
+- **Story, told to "you".** Lead with the odd, specific human detail. Subheadings are blunt sentences, not labels. "I" only where the writer takes responsibility or makes the offer.
+- **Honest, not confessional.** Keep periods, "about", labelled examples, one "results vary" line and who it's not for. Cut mishaps and caveats-on-caveats.
+- **Show the headline and subheadings first** and get a reaction before writing the body or building anything. Write hooks and subheadings yourself; don't delegate them.
+
+Full rules, examples and the reasons behind them: `references/cold-reader-rules.md`. Read it before any landing page, sales page or ad copy.
+
 ## Before Writing Any Copy
 
+0. Read `references/cold-reader-rules.md` and write the four reader lines
 1. Read `references/reason-why-principles.md` — Kennedy/Hopkins foundations
 2. Read `references/lead-types.md` — The six lead archetypes that drive conversions
 3. Read `references/seo-integration.md` — How to optimise without killing the sale
