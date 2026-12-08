@@ -1,6 +1,6 @@
 # George Skills Marketplace
 
-Private shared marketplace for Claude and Codex. It currently contains **55 skills** in **11 plugins**.
+Private shared marketplace for Claude and Codex. It currently contains **70 skills** in **11 plugins**.
 
 ## Claude
 
