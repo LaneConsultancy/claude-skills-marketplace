@@ -80,6 +80,7 @@ The **single source of truth** is the GitHub repo `LaneConsultancy/claude-skills
 
 How to change a skill:
 - Edit ONLY in `~/.agents/skills/<skill>/`. A background job (`~/sync-skills-marketplace.sh` → `~/build-skills-marketplace.sh`, launchd) pushes it to the GitHub repo within about a minute. Plugin grouping lives in `theme_for` in the build script.
+- Adding a third-party skill: copy its folder (minus `.git`) into `~/.agents/skills/<name>/` and add it to `theme_for`. Ignore the skill's own install steps (`npx skills add`, symlinking into `~/.claude/skills`). Keep its API keys in a `.env` and its Python deps in a `.venv` inside that folder; the sync excludes both. Then `claude plugin update <plugin>@george-skills`.
 - Never edit copies in `~/.claude/plugins/`, the claude.ai UI, or the repo clone at `~/claude-skills-marketplace` (the sync overwrites it).
 - Never put skills in `~/.claude/skills/` (they would load twice). Old copies were moved to `~/skills-backup-2026-11-16/`.
 - Claude plugins have no `version` field on purpose, so every push is an update. Do not add one back.
