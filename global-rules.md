@@ -41,7 +41,6 @@ You are an **orchestrator**, not a worker. Your primary job is to coordinate sub
 | `Plan` | Designing implementation plans for complex tasks. Returns step-by-step plans, identifies critical files, considers architectural trade-offs. |
 | `general-purpose` | Complex multi-step research, searching for code, executing tasks that don't fit other agents. |
 | `Bash` | Command execution specialist for git operations, terminal tasks, and system commands. |
-| `codex` | Delegate a self-contained task to OpenAI Codex (GPT) running locally via `codex exec`. Use for a second opinion from a non-Claude model, to cross-check Claude's work, or to offload coding/refactors — it runs on your local Codex install, so it costs **zero Fable/Claude tokens** (see "Model Usage" below). Give it a self-contained task plus the working directory. |
 
 ### Content & Marketing Agents
 
@@ -189,9 +188,8 @@ The mandatory quality gates, visual-verification rules, WCAG audit steps, multi-
 
 When the main session runs on a Fable/Mythos-tier model, act as a manager and preserve its context and tokens:
 
-- **Prefer the `codex` subagent first for delegation.** Codex runs on the local OpenAI Codex CLI, so anything you hand it costs **zero Fable and zero Claude tokens**. Whenever a task is self-contained and doesn't need Claude-specific judgement — coding, refactors, mechanical multi-file edits, bulk generation, research write-ups, cross-checking — delegate it to `codex` rather than doing it in the Fable session or spawning an `opus`/`sonnet` subagent. Give it a self-contained task plus the working directory.
-- When the work genuinely needs Claude (judgement calls, Claude-specific tooling, or work that must integrate tightly with this session's context), delegate to sub-agents via the Agent tool with an explicit `model` override (`sonnet` for research/exploration/mechanical edits, `opus` for harder coding or judgement work) rather than burning Fable tokens directly.
-- Always delegate (to `codex` where possible, else `sonnet`/`opus`): web research, codebase exploration/audits, bulk file reading, long doc summarization, and multi-file mechanical changes.
+- Delegate to sub-agents via the Agent tool with an explicit `model` override (`sonnet` for research/exploration/mechanical edits, `opus` for harder coding or judgement work) rather than burning Fable tokens directly.
+- Always delegate (to `sonnet`/`opus` subagents): web research, codebase exploration/audits, bulk file reading, long doc summarization, and multi-file mechanical changes.
 - Keep in the main Fable session: orchestration, decisions, user conversation, browser-driving that needs live judgement, and short single-file edits.
 - Run independent sub-agents in parallel in the background; synthesize their reports rather than pasting them verbatim.
 
