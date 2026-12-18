@@ -8,10 +8,10 @@ the key in a file, a command line or a repo. The scripts only send it to `https:
   (list of `{type:"image_url", image_url:{url}}`, base64 data URLs are fine). One image per call.
 - Image-only models (Seedream, FLUX, Muse…) refuse `chat/completions`; always use `/images`.
 - Options and per-image prices: `GET /api/v1/images/models`, then `/api/v1/images/models/{id}/endpoints` (`pricing`).
-- Default **Nano Banana 3** (`google/gemini-nano-banana-3`): token-priced, roughly 4-6 cents at 2K. In the Dec 2026
+- Default **Nano Banana 3** (`google/gemini-nano-banana-3`): token-priced, measured 7.8 cents per 2K image with a reference, and slow (several minutes per image), so run the 4 options in parallel. In the Dec 2026
   test it was the only model whose cut-away of a product's insides an expert would accept. Cheaper models
   (Seedream 5.5 ~3c, FLUX 3.1 ~4.5c, Muse Image 2 ~1c, FLUX 3 Klein ~1.4c) looked plausible but got the
-  insides wrong. A whole film needs about 8 stills, so the saving is pennies: choose on accuracy.
+  insides wrong. A whole film needs about 8 stills (~65 cents), so the saving is small next to the video: choose on accuracy.
 
 ## Film: `scripts/or_video.py`
 - `POST /api/v1/videos` with `model`, `prompt`, `resolution`, `aspect_ratio`, `duration`, `generate_audio:false`,
