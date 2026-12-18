@@ -4,7 +4,7 @@
 
 This machine has **16GB RAM**. A session once reached 62GB of memory pressure and crashed the whole Mac. When working locally, these rules are non-negotiable:
 
-1. **Cap concurrency:** never more than **2 subagents running at once** for heavy work (coder/ui-expert/quality-check with browsers or builds); at most 3 for lightweight text-only agents. Queue the rest — sequential is fine.
+1. **Cap concurrency:** never more than **2 subagents running at once** for heavy work (coder/ui-expert/quality-check with browsers or builds), or 3 only if memory pressure is "normal" and free memory is above 30% when checked; at most **5** for lightweight text-only agents (research, writing, copy). Queue the rest — sequential is fine. (Raised from 2/3 on 18 Dec 2026.)
 2. **Kill finished/idle agents:** when a subagent reports done or goes idle and is no longer needed, do not resume it or leave it warm. Prefer fresh short-lived agents over long-lived ones accumulating context.
 3. **Chrome hygiene:** close every tab you opened once you're done with it (`tabs_close_mcp`). One automation tab at a time. Never let multiple agents drive separate browser sessions concurrently.
 4. **Process hygiene:** kill dev servers, `serve`/`wrangler` processes, and watchers as soon as their task finishes (`pkill -f "next dev"`, etc.). Only ONE dev server at a time, ever.
