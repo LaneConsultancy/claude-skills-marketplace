@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero-only version | Emberline Heating</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="poster.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ponytail: hero-only demo. The film plays once inside the hero on load, then the page scrolls normally. */
+    .hero { padding: calc(var(--bar-h) + var(--s-4)) 0 var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); overflow-x: clip; }
+    .hero__media { position: relative; aspect-ratio: 16 / 9; margin-inline: -8%; }
+    /* the film has wide empty backdrop: scale it up so the boiler fills the space, fade the edges into the page */
+    .hero__media video { width: 100%; height: 100%; display: block; object-fit: cover; scale: 1.35;
+      -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent);
+              mask-image: radial-gradient(closest-side, #000 65%, transparent); }
+    .hero__text { position: relative; z-index: 1; padding-inline: var(--gutter); }
+    .hero h1 { font-size: var(--t-lead); max-width: 12ch; }
+    .hero p { margin-top: var(--s-4); max-width: 40ch; color: var(--ink-3); }
+    .hero .actions { margin-top: var(--s-5); }
+    .replay { position: absolute; right: 12%; bottom: 0; font: inherit; font-size: var(--t-label); color: var(--ink-3);
+      background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .replay:hover { color: var(--ink); border-color: var(--ink-3); }
+    @media (min-width: 1024px) {
+      .hero { min-height: 100svh; grid-template-columns: 5fr 7fr; align-items: center; padding-bottom: var(--s-4); }
+      .hero__text { order: -1; padding-left: max(var(--gutter), 7.5vw); padding-right: 0; }
+      .hero__media { margin-inline: -6% 0; }
+      .replay { right: 16%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="#top" aria-label="Emberline Heating, back to top">Emberline<span> Heating</span></a>
+    <nav class="bar__actions" aria-label="Contact">
+      <a class="bar__call" href="tel:">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.2 3.5H5.6c-1.1 0-2 .9-1.9 2 .9 7.6 6.9 13.6 14.5 14.5 1.1.1 2-.8 2-1.9v-2.6l-3.6-1.4-2 2c-2.6-1.2-4.6-3.2-5.8-5.8l2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Call<span class="bar__num"> [phone number]</span></span>
+      </a>
+      <a class="btn btn--quiet btn--small" href="#quote">Get my fixed-price quote</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <video muted playsinline preload="auto" poster="poster.webp" aria-hidden="true">
+          <source src="hero.mp4" type="video/mp4">
+        </video>
+        <button class="replay" type="button" hidden>Replay</button>
+      </div>
+      <div class="hero__text">
+        <h1 id="hero-title">A new boiler, fitted properly.</h1>
+        <p>Gas boilers supplied and fitted across [service area], with a fixed price agreed before we start.</p>
+        <div class="actions">
+          <a class="btn" href="#quote">Get my fixed-price quote</a>
+          <a class="btn btn--quiet" href="tel:">Call [phone number]</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>We survey your home.</h3><p>An engineer checks your water flow, gas pipe, flue route and radiators before recommending anything.</p></li>
+        <li><h3>Your fixed price.</h3><p>One written price for the boiler, parts and labour, agreed before any work starts.</p></li>
+        <li><h3>We fit and test.</h3><p>Most fits take [number] days, and we show you how to use the controls before we go.</p></li>
+      </ol>
+    </section>
+
+    <section class="close" id="quote" aria-labelledby="close-title">
+      <div class="close__media" aria-hidden="true">
+        <div class="close__still"><img src="poster.webp" width="2720" height="1530" alt="" decoding="async"></div>
+      </div>
+      <div class="close__text">
+        <h2 id="close-title">Find out what your new boiler costs.</h2>
+        <p>Book a survey and get one fixed price in writing, or ring us on <a href="tel:">[phone number]</a>.</p>
+        <div class="actions"><a class="btn" href="#quote">Get my fixed-price quote</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Emberline Heating</span>
+    <span>Gas Safe [Gas Safe number]</span>
+  </footer>
+
+  <script>
+    (() => {
+      const v = document.querySelector('.hero video'), again = document.querySelector('.replay');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Reduced motion: no playback, rest on the opened-up boiler.
+      if (still) { v.addEventListener('loadedmetadata', () => { v.currentTime = v.duration; }, { once: true }); return; }
+      const play = () => { again.hidden = true; v.currentTime = 0; v.play().catch(() => {}); };
+      v.addEventListener('ended', () => { again.hidden = false; });
+      again.addEventListener('click', play);
+      setTimeout(play, 600); // a beat on the closed boiler first
+    })();
+  </script>
+</body>
+</html>

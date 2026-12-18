@@ -1,0 +1,394 @@
+/* Emberline Heating: test page. Tokens documented in design-system.md */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --ink: #eef0ef;
+  --ink-2: rgb(238 240 239 / 0.87);
+  --ink-3: rgb(238 240 239 / 0.6);
+  --line: rgb(238 240 239 / 0.14);
+  --accent: #93b4ec;
+  --accent-up: #b4cbf3;
+  --on-accent: #0b0b0b;
+
+  --t-ui: 15px;
+  --t-label: 13px;
+  --t-body: 15px;
+  --t-section: 28px;
+  /* phones: one film headline size, 40px at 390 wide; it scales with the measure on narrower
+     phones so every claim still sets in two lines */
+  --t-lead: min(40px, calc((100vw - 40px) * 0.1145));
+  --t-stop: min(40px, calc((100vw - 40px) * 0.1145));
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 160px;
+  --gutter: 20px;
+  --bar-h: 56px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* the film frame's plate is lighter than the page; this ellipse, sized to the frame, fades it
+     out on a smoothstep curve (many stops, so no visible rings) while the product, inside 72% of
+     the radius, stays solid */
+  --plate: radial-gradient(closest-side, #000 72%, rgb(0 0 0 / 0.97) 75%, rgb(0 0 0 / 0.86) 79%,
+    rgb(0 0 0 / 0.7) 82.5%, rgb(0 0 0 / 0.5) 86%, rgb(0 0 0 / 0.3) 89.5%, rgb(0 0 0 / 0.14) 93%,
+    rgb(0 0 0 / 0.04) 96.5%, transparent);
+  /* dither: a tile of black and white pixels (one device pixel each on 2x screens) at 1.6%
+     opacity moves each pixel by 1 to 4 levels, which breaks up 8-bit banding and compression
+     blocks in the dark plate without reading as grain */
+  --grain: url("grain.png") 0 0 / 64px 64px;
+
+  /* scroll film pacing, in viewport heights */
+  --film-dwell: 0.7;
+  --film-scrub: 1.5;
+  --media-h: min(300px, 40svh); /* static (no JS / reduced motion) film height */
+  /* where every hold's text block starts while the film is pinned */
+  --copy-top: max(calc(var(--bar-h) + 260px), calc(100svh - 310px));
+
+  /* camera, phones: hold 1, mid-scrub, hold 2, mid-scrub, hold 3, mid-scrub, hold 4.
+     Solved from the product's measured box (data-subject) at 390 x 844. At holds the product is
+     centred in the space between the header and the text, the opened boiler 28px from each side
+     (the closed one 60% of the width); hold 4 sits 14px higher to make room for its labels.
+     Between holds it drops to the middle of the screen. The player keeps the product at least
+     --film-safe px from the sides at every scroll position, on any screen size. */
+  --cam-z1: 0.921; --cam-x1: 0; --cam-y1: -0.162;
+  --film-zoom:    var(--cam-z1), 0.938, 0.72, 0.588, 0.532, 0.515, 0.521;
+  --film-shift:   var(--cam-x1), 0.047, 0.082, 0.072, 0.06, 0.054, 0.055;
+  --film-shift-y: var(--cam-y1), 0.029, -0.15, 0.041, -0.148, 0.041, -0.165;
+  --film-safe: 24px; --film-safe-top: 64px; --film-safe-bottom: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: #2b2d2d var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.5 "Archivo", system-ui, sans-serif;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent);
+}
+::selection { background: var(--accent); color: var(--on-accent); }
+h1, h2, h3, p, ol { margin: 0; }
+h1, h2 {
+  font-weight: 600;
+  font-stretch: 75%;
+  /* condensed caps-height type needs air: open tracking slightly and give words a real gap */
+  letter-spacing: -0.01em;
+  word-spacing: 0.05em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: fixed; z-index: 20; top: var(--s-2); left: var(--s-2);
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--bg);
+  font-size: var(--t-ui); font-weight: 600; text-decoration: none; border-radius: 6px;
+  transform: translateY(-160%);
+}
+.skip:focus-visible { transform: none; }
+
+/* ---------- header ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  height: var(--bar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding-inline: var(--gutter);
+  /* a scrim, not a slab: the film's vignette runs up behind the header */
+  background: linear-gradient(var(--bg) 55%, rgb(11 11 11 / 0));
+  font-size: var(--t-ui);
+}
+.wordmark {
+  font-weight: 600; font-stretch: 75%; font-size: var(--t-body);
+  letter-spacing: 0; text-decoration: none;
+}
+.wordmark span { font-weight: 400; color: var(--ink-3); }
+.bar__actions { display: flex; align-items: center; gap: var(--s-2); transition: opacity 0.5s var(--ease-out); }
+/* one accent action per screen: while hold 1's own buttons are showing, the header's step back */
+.bar.is-tucked .bar__actions { opacity: 0; visibility: hidden; transition: opacity 0.22s ease-in, visibility 0s linear 0.22s; }
+/* header call link: a ghost control, no border, 87% ink, fills to 6% on hover */
+.bar__call {
+  display: inline-flex; align-items: center; gap: var(--s-2); flex: none;
+  height: 44px; padding-inline: var(--s-3);
+  color: var(--ink-2); text-decoration: none; border-radius: 6px;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.bar__call:hover { color: var(--ink); background: rgb(238 240 239 / 0.06); }
+
+/* ---------- buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 48px; padding: 0 var(--s-5);
+  background: var(--accent); color: var(--on-accent);
+  font: 600 var(--t-ui) / 1 "Archivo", system-ui, sans-serif;
+  text-decoration: none; white-space: nowrap;
+  border: 1px solid transparent; border-radius: 6px;
+  transition: background-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+.btn:hover { background: var(--accent-up); transform: translateY(-1px); box-shadow: 0 10px 24px -14px rgb(147 180 236 / 0.7); }
+.btn:active { transform: translateY(0) scale(0.98); box-shadow: none; transition-duration: 0.08s; }
+.btn--small { height: 44px; padding-inline: var(--s-4); }
+/* secondary button: outline, 1px ink at 28%, ink text; hover fills 6% and firms the border */
+.btn--quiet { background: transparent; color: var(--ink); border-color: rgb(238 240 239 / 0.28); }
+.btn--quiet:hover { background: rgb(238 240 239 / 0.06); border-color: var(--ink-3); box-shadow: none; }
+
+/* ---------- scroll film: static layout (no JS, reduced motion) ---------- */
+.film__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.film__media {
+  position: relative; height: var(--media-h); overflow: hidden;
+  /* the film box has no edges: every side fades into the page */
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.film__media, .close__media { container-type: size; }
+.film canvas, .film__still, .close__still { position: absolute; inset: 0; }
+.film canvas { width: 100%; height: 100%; display: block; }
+/* the still (poster, closing image) is drawn exactly as the canvas draws a frame: "cover" fit,
+   centred, with the plate fade sized to the image */
+.film__poster, .close__still img {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: max(100cqw, calc(100cqh * 16 / 9)); max-width: none; height: auto; aspect-ratio: 16 / 9;
+  -webkit-mask-image: var(--plate);
+  mask-image: var(--plate);
+}
+.film__poster[hidden] { display: none; }
+/* the plate's own edges (it is lighter than the page) fade wherever the camera puts it:
+   one eased ellipse, solid over the product (which sits inside 74% of the frame's radius) */
+.film canvas {
+  -webkit-mask-image: var(--plate);
+  mask-image: var(--plate);
+  -webkit-mask-size: var(--film-w, 100%) var(--film-h, 100%);
+  mask-size: var(--film-w, 100%) var(--film-h, 100%);
+  -webkit-mask-position: var(--film-x, 0) var(--film-y, 0);
+  mask-position: var(--film-x, 0) var(--film-y, 0);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.film__copy { padding: var(--s-7) var(--gutter) var(--s-8); }
+.film__copy h1 { font-size: var(--t-lead); }
+.film__copy h2 { font-size: var(--t-stop); }
+.film__copy p { margin-top: var(--s-4); max-width: 40ch; color: var(--ink-3); }
+.film__copy .actions { margin-top: var(--s-5); }
+.film { padding-top: var(--bar-h); }
+
+/* dither over the film and the closing image (see --grain), under the text */
+.film__stage::after, .close::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--grain);
+}
+.film__stage, .close { isolation: isolate; }
+.film__copy, .close__text { position: relative; z-index: 1; }
+
+/* ---------- part labels: drawn over the film in image coordinates ---------- */
+.film__parts {
+  position: absolute; pointer-events: none;
+  left: var(--film-x, 0); top: var(--film-y, 0); width: var(--film-w, 100%); height: var(--film-h, 100%);
+}
+.film:not(.is-ready) .film__parts { display: none; }
+.parts { position: absolute; inset: 0; opacity: 0; transition: opacity 0.15s ease-in; }
+.film[data-film-at="4"] .parts[data-for="4"] { opacity: 1; transition: opacity 0.6s var(--ease-out) 0.15s; }
+.parts svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 0 1px rgb(11 11 11 / 0.9));
+}
+.parts path { fill: none; stroke: rgb(238 240 239 / 0.6); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.parts .dot { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+/* one anchoring rule: every label is centred on the end of its leader, 6px beyond it
+   (above for leaders that run up, below for leaders that run down) */
+.part {
+  position: absolute; left: calc(var(--x) * 1% / 16); top: calc(var(--y) * 1% / 9);
+  translate: -50% calc(-100% - 6px);
+  font: 500 var(--t-label) / 1.2 "Archivo", system-ui, sans-serif;
+  color: var(--ink-2); white-space: nowrap;
+  text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg);
+}
+.part--below { translate: -50% 6px; }
+
+/* ---------- scroll film: pinned and scrubbing ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .film {
+    padding-top: 0;
+    height: calc((var(--film-holds, 4) * var(--film-dwell) + (var(--film-holds, 4) - 1) * var(--film-scrub) + 1) * 100svh);
+  }
+  .js .film__stage { display: block; position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
+  /* the canvas fills the whole pinned screen; the camera (--film-zoom/shift) places the product */
+  /* on phones and tablets the image is always wider than the screen, so the plate runs to the
+     screen edges (no side fades, no darker gutters); it fades only under the header and at the foot */
+  .js .film__media {
+    position: absolute; inset: 0; height: auto;
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--bar-h), #000 94%, transparent);
+    mask-image: linear-gradient(transparent, #000 var(--bar-h), #000 94%, transparent);
+  }
+  .js .film__still {
+    transform: translate(calc(var(--cam-x1) * 100%), calc(var(--cam-y1) * 100%)) scale(var(--cam-z1));
+  }
+  .js .film__copy {
+    position: absolute; top: var(--copy-top); left: 0; right: 0;
+    padding: 0 var(--gutter);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+  }
+  .js .film:not(.is-ready) .film__copy--lead,
+  .js .film__copy.is-active {
+    opacity: 1; transform: none; pointer-events: auto;
+    transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+}
+
+/* ---------- tablet and squarer screens: film above, text below ---------- */
+@media (min-width: 768px) {
+  :root {
+    --t-body: 17px;
+    --t-label: 15px;
+    --t-section: 36px;
+    --t-lead: 56px;
+    --t-stop: 64px;
+    --gutter: max(24px, 4.5vw);
+    --bar-h: 64px;
+    --media-h: 50svh;
+    --film-dwell: 0.8;
+    --film-scrub: 1.6;
+    --copy-top: max(calc(var(--bar-h) + 300px), calc(100svh - 340px));
+    --cam-z1: 1.1; --cam-x1: 0; --cam-y1: -0.13;
+    --film-zoom:    var(--cam-z1), 1.1, 0.99, 1.05, 0.82, 0.92, 0.738;
+    --film-shift:   var(--cam-x1), 0.03, 0.075, 0.06, 0.057, 0.05, 0.048;
+    --film-shift-y: var(--cam-y1), -0.05, -0.12, -0.05, -0.12, -0.05, -0.16;
+  }
+}
+/* landscape tablets: less height for the product above the text */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  :root {
+    --copy-top: max(calc(var(--bar-h) + 260px), calc(100svh - 300px));
+    --cam-z1: 0.9; --cam-y1: -0.15;
+    --film-zoom:    var(--cam-z1), 0.95, 0.78, 0.85, 0.62, 0.72, 0.59;
+    --film-shift:   var(--cam-x1), 0.03, 0.075, 0.06, 0.057, 0.05, 0.021;
+    --film-shift-y: var(--cam-y1), -0.06, -0.15, -0.06, -0.15, -0.06, -0.176;
+  }
+}
+
+/* ---------- wide screens: text column on the left, product on the right ---------- */
+@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
+  :root {
+    --t-lead: clamp(52px, 4.6vw, 72px);
+    --t-stop: clamp(56px, 5.2vw, 84px);
+    --t-section: clamp(32px, 2.8vw, 40px);
+    --measure: min(44.5vw, 760px);
+    --copy-top: max(calc(var(--bar-h) + 48px), calc(50svh - 150px));
+    --film-dwell: 0.9;
+    --film-scrub: 1.8;
+    /* at holds the product sits right of the text column and pulls back as it opens out,
+       so the exploded view keeps ~100px clear of the headlines; between holds (no text)
+       it drifts towards the centre and the camera pushes in */
+    --cam-z1: 1.35; --cam-x1: 0.25; --cam-y1: 0;
+    --film-safe-top: 72px; --film-safe-bottom: 72px;
+    --film-zoom:  var(--cam-z1), 1.3, 1.05, 1.1, 0.84, 0.95, 0.84;
+    --film-shift: var(--cam-x1), 0.17, 0.284, 0.17, 0.284, 0.17, 0.284;
+    --film-shift-y: 0;
+  }
+  .film { padding-top: 0; }
+  .film__stage { grid-template-columns: minmax(0, calc(var(--gutter) + var(--measure))) minmax(0, 1fr); }
+  .film__media { grid-row: 1; grid-column: 1 / -1; height: 100svh; }
+  /* without the film (reduced motion, no JS) the still sits where hold 4 puts it: right of the text */
+  .film__still { transform: translateX(28.4%) scale(0.84); }
+  .film__copy { grid-column: 1; padding: var(--s-9) 0 var(--s-9) var(--gutter); }
+  .film__copy--lead { grid-row: 1; align-self: center; z-index: 1; }
+  .film__copy p { max-width: 44ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .film__media {
+      -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    }
+    .js .film__copy { right: auto; width: calc(var(--gutter) + var(--measure)); padding: 0 0 0 var(--gutter); }
+  }
+}
+
+/* ---------- how it works: detail, set quieter than the film ---------- */
+.how {
+  display: grid; gap: var(--s-6);
+  padding: var(--s-10) var(--gutter) var(--s-9);
+}
+.how h2 { font-size: var(--t-section); }
+.steps { list-style: none; padding: 0; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  display: grid; grid-template-columns: var(--s-7) minmax(0, 1fr); column-gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+/* step number: the meta style (body size, 400, ink 60%), tabular */
+.steps li::before {
+  content: counter(step);
+  color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+/* step title: the UI voice at body size (600, 100% width, ink 100%) */
+.steps h3 { font-size: var(--t-body); font-weight: 600; line-height: 1.5; }
+.steps p { grid-column: 2; margin-top: var(--s-1); max-width: 52ch; color: var(--ink-3); }
+
+@media (min-width: 1024px) {
+  /* one hairline across both columns; the heading shares a baseline with the first step title */
+  .how { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-8); row-gap: 0; align-items: baseline; }
+  .how::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .steps li { padding-block: var(--s-7); }
+  .steps li:first-child { border-top: 0; }
+  .steps h3 { grid-column: 2; }
+}
+
+/* ---------- closing call to action: the boiler, back together ----------
+   Composed exactly like hold 1: one screen tall, the still at hold 1's camera, the text block
+   anchored at the same top (--copy-top) and measure as every film hold. */
+.close {
+  position: relative; min-height: 100svh;
+  padding: var(--copy-top) var(--gutter) var(--s-9);
+  overflow: clip;
+}
+.close__media {
+  position: absolute; inset: 0;
+  /* fades in below the section above and out before the footer: no edge, no haze */
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+.close__still { transform: translate(calc(var(--cam-x1) * 100%), calc(var(--cam-y1) * 100%)) scale(var(--cam-z1)); }
+.close__text { max-width: var(--measure, none); }
+.close h2 { font-size: var(--t-stop); }
+.close p { margin-top: var(--s-4); max-width: 44ch; color: var(--ink-3); }
+.close p a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--ink-3); }
+.close p a:hover { text-decoration-color: var(--ink); }
+.close .actions { margin-top: var(--s-5); }
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-5);
+  padding: var(--s-6) var(--gutter);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-ui); color: var(--ink-3);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767.98px) {
+  .bar { gap: var(--s-3); }
+  .wordmark span, .bar__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar__call { padding-inline: var(--s-2); }
+  .btn--small { padding-inline: var(--s-3); }
+  .film__copy .actions .btn { flex: 1 1 100%; }
+  .close .btn { width: 100%; }
+}
+@media (max-width: 379.98px) {
+  .bar__call svg { display: none; }
+}
