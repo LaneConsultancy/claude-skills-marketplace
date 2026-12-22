@@ -11,7 +11,7 @@ Apply Alex Hormozi's landing page framework to build new pages from scratch or s
 
 **Core principle:** Doubling conversions beats doubling traffic. Above the fold is where 60% of visitors stop — so 80-90% of your effort lives there. Every section headline must work standalone, because most people scan.
 
-This skill is the **strategy + copy layer**. After the brief is produced, hand off to a build skill (`frontend-design`, `website-builder`, `coder`) to render it.
+This skill is the **strategy + copy layer**. After the brief is produced, hand off to the `ui-expert` agent (designs with `impeccable`) or `coder` to render it.
 
 ## When to Use
 
@@ -120,7 +120,7 @@ If the user already has a brief that covers these, skip the interview and confir
 ```
 
 **Step 4: Offer to hand off.** After delivering the brief, ask:
-> "Brief ready. Want me to hand this to `frontend-design` (premium React/Next.js), `website-builder` (full site with quality gates), or `coder` (just the page in your existing stack)?"
+> "Brief ready. Want me to hand this to `ui-expert` (full design and build with `impeccable`), or `coder` (just the page in your existing stack)?"
 
 ## FIX Mode (existing landing page)
 
@@ -250,7 +250,7 @@ When generating a brief or audit, if you find yourself writing any of these, sto
 
 After producing the brief (BUILD) or fix list (FIX), present it to the user, then ask which build/apply path they want. Don't auto-invoke another skill — let the user choose. Options:
 
-- **For BUILD:** `frontend-design` (premium feel, React/Next), `website-builder` (full site with quality gates), `coder` (raw implementation in user's stack), `rank-rent-website-builder` (Astro for rank-and-rent), or no build (brief only)
+- **For BUILD:** `ui-expert` (full design and build with `impeccable`), `coder` (raw implementation in user's stack), `rank-rent-website-builder` (Astro for rank-and-rent), or no build (brief only)
 - **For FIX:** Apply edits directly if local file, generate build brief for full rebuild, or just deliver the audit and let the user decide
 
 Always include a one-line note about which sections to AB test first if the user has the traffic for it: headline and hero image.

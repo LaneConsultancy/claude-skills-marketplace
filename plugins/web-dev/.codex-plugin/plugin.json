@@ -1,15 +1,15 @@
 {
   "name": "web-dev",
   "version": "1.1.0",
-  "description": "Web development: local-business site builders (Vercel) and Cloudflare deploys. (5 skills)",
+  "description": "Web development: rank-and-rent site builder, scroll-film sites and Cloudflare deploys. (3 skills)",
   "author": { "name": "George Lane", "email": "georgejlane@icloud.com", "url": "https://github.com/LaneConsultancy" },
   "homepage": "https://github.com/LaneConsultancy/claude-skills-marketplace",
   "repository": "https://github.com/LaneConsultancy/claude-skills-marketplace.git",
   "skills": "./skills/",
   "interface": {
     "displayName": "Web Dev",
-    "shortDescription": "Web development: local-business site builders (Vercel) and Cloudflare deploys. (5 skills)",
-    "longDescription": "Web development: local-business site builders (Vercel) and Cloudflare deploys. (5 skills)",
+    "shortDescription": "Web development: rank-and-rent site builder, scroll-film sites and Cloudflare deploys. (3 skills)",
+    "longDescription": "Web development: rank-and-rent site builder, scroll-film sites and Cloudflare deploys. (3 skills)",
     "developerName": "George Lane",
     "category": "Productivity",
     "capabilities": [],

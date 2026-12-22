@@ -1,11 +1,23 @@
 ---
 name: frontend-quality-gates
-description: Mandatory quality gates, visual-verification rules, WCAG audit steps, multi-phase build checklist, and content edge-case testing for ANY frontend/UI/website work. Use whenever building, reviewing, or shipping a website, web app, page, or UI component — and whenever running or coordinating the quality-check agent. Triggers include "build website", "build site", "landing page", "UI", "frontend", "quality check", "ready to ship", "production build", "responsive", "accessibility/WCAG", or spawning coder/ui-expert/quality-check agents on visual work.
+description: Mandatory quality gates, visual-verification rules, WCAG audit steps, multi-phase build checklist, and content edge-case testing for ANY frontend/UI/website work. Use whenever building, reviewing, or shipping a website, web app, page, or UI component — and whenever running or coordinating the quality-check agent. Triggers include "build website", "build site", "landing page", "web app", "dashboard", "UI", "frontend", "quality check", "ready to ship", "production build", "responsive", "accessibility/WCAG", or spawning coder/ui-expert/quality-check agents on visual work.
 ---
 
 # MANDATORY QUALITY GATES FOR UI/FRONTEND WORK
 
 **THIS SECTION IS NON-NEGOTIABLE. FAILURE TO FOLLOW THESE RULES WILL RESULT IN BROKEN WEBSITES.**
+
+## Match the Checks to What You Are Building
+
+These gates apply to every kind of interface. The core checks (visible content, viewports, console, network, accessibility, production build) always apply. Then add the set that fits:
+
+- **Marketing and content sites:** the first screen makes the offer clear, calls to action stand out, copy and claims are accurate, and every page template is tested.
+- **Apps, dashboards and tools:** each main task can be completed from start to finish. Empty, loading, error, success and no-permission states all work. Test with realistic data, including long lists and wide tables, and confirm keyboard use and that saved changes persist.
+- **Native iOS and Android:** use simulator or device screenshots at the supported sizes, platform accessibility tools and a release build, in place of web viewports, axe-core and `npm run build`.
+
+Rules about heroes, stock photos, pricing, About pages, competitors and calls to action, here or in the `quality-check` agent, apply to marketing pages only. Do not fail an app or dashboard for lacking them, or for using system fonts or a dense layout that suits the task.
+
+---
 
 ## ⛔ HARD STOP: Browser Tools Requirement
 
@@ -251,15 +263,20 @@ For any page with animations:
 This catches intermittent animation bugs that might pass a single screenshot check.
 
 ### MANDATORY: Representative Page Testing
-Don't just test the homepage. Test at least ONE page from each template type:
+Don't just test the homepage or first screen. Test at least ONE page or screen from each template type, whichever of these exist:
 
-For a typical local business site:
+**Marketing or content site:**
 - [ ] Homepage
-- [ ] One service page (e.g., /services/plumbing)
-- [ ] One location page (e.g., /locations/london)
-- [ ] One matrix page if applicable (e.g., /london/plumbing)
-- [ ] Contact page
+- [ ] One of each repeated template (e.g., service, location, product, article)
+- [ ] Contact, sign-up or checkout page
 - [ ] About page
+
+**App or dashboard:**
+- [ ] Sign-in and first-run screens
+- [ ] Main screen with realistic data, and again when empty
+- [ ] One list or table, one detail view and one form
+- [ ] Settings
+- [ ] Main task completed from start to finish
 
 **Pages not tested may be broken. Test representatives from every template.**
 
@@ -333,8 +350,8 @@ Full axe-core injection snippets and severity mapping are in the `quality-check`
 - Focus styles removed with no visible alternative
 
 **Professional Standards:**
-- Would a paying client be embarrassed to show this to customers?
-- Does it look like a real business website or a coding exercise?
+- Would the owner be embarrassed to show this to the people it is for?
+- Does it look like a finished, professional product or a coding exercise?
 - Are there ANY elements that scream "this is unfinished"?
 
 ### Reporting Requirements
@@ -346,7 +363,7 @@ Full axe-core injection snippets and severity mapping are in the `quality-check`
 6. **Include viewport tested** for each screenshot
 
 ### Mindset
-Pretend you are a harsh client who paid good money for this website. Would you accept it? If there's ANY hesitation, it's not ready.
+Pretend you are a harsh client who paid good money for this website or app. Would you accept it? If there's ANY hesitation, it's not ready.
 
 ---
 
@@ -408,17 +425,17 @@ FINAL:
 ## Realistic Content Lengths
 
 Don't test with perfect placeholder content. Test with:
-- **Long titles** - What if the business name is 40 characters?
-- **Long descriptions** - Real service descriptions may be 3 paragraphs
-- **Short content** - What if there's only one testimonial?
-- **Special characters** - Ampersands, quotes, accents in business names
-- **Long location names** - "Royal Leamington Spa" vs "Bath"
+- **Long names and titles** - What if a business, product or user name is 40 characters?
+- **Long descriptions** - Real descriptions may be 3 paragraphs
+- **Short content** - What if there's only one item, or none?
+- **Special characters** - Ampersands, quotes, accents in names
+- **Varied lengths side by side** - "Royal Leamington Spa" vs "Bath"
 
 If layout breaks with realistic content, it's NOT ready to ship.
 
 ## Edge Cases to Verify
-- [ ] What happens with very long service/location names?
-- [ ] What happens with minimal content (1 service, 1 location)?
-- [ ] What happens with maximum content (20 services, 50 locations)?
+- [ ] What happens with very long names or labels?
+- [ ] What happens with minimal content (no items, 1 item)?
+- [ ] What happens with maximum content (hundreds of rows, dozens of pages)?
 - [ ] Do phone numbers wrap correctly on mobile?
 - [ ] Do email addresses break layout if long?

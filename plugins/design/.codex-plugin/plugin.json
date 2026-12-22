@@ -1,15 +1,15 @@
 {
   "name": "design",
   "version": "1.1.0",
-  "description": "Frontend design: impeccable and taste-skill. (2 skills)",
+  "description": "Interface design for any website, app or dashboard: impeccable. (1 skills)",
   "author": { "name": "George Lane", "email": "georgejlane@icloud.com", "url": "https://github.com/LaneConsultancy" },
   "homepage": "https://github.com/LaneConsultancy/claude-skills-marketplace",
   "repository": "https://github.com/LaneConsultancy/claude-skills-marketplace.git",
   "skills": "./skills/",
   "interface": {
     "displayName": "Design",
-    "shortDescription": "Frontend design: impeccable and taste-skill. (2 skills)",
-    "longDescription": "Frontend design: impeccable and taste-skill. (2 skills)",
+    "shortDescription": "Interface design for any website, app or dashboard: impeccable. (1 skills)",
+    "longDescription": "Interface design for any website, app or dashboard: impeccable. (1 skills)",
     "developerName": "George Lane",
     "category": "Productivity",
     "capabilities": [],

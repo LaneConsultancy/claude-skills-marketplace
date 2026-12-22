@@ -5,7 +5,7 @@ description: Build Astro rank-and-rent lead-generation websites around one main 
 
 # Rank & Rent Website Builder
 
-Use this skill instead of the generic website-builder when the site is a rank-and-rent asset, not a website for an existing real business.
+Use this skill when the site is a rank-and-rent asset, not a website for an existing real business.
 
 The goal is a focused local lead-generation site that can rank for a single service + location niche, capture calls/forms, and later rent leads to an operator. Default stack is Astro on Vercel; Cloudflare Pages is an optional static-hosting path for scale when the site does not need server routes.
 

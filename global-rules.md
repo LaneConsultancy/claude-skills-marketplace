@@ -22,9 +22,9 @@ Before writing or rewriting any customer-facing copy (pages, emails, outreach, a
 
 Why: on 16 Nov 2026 a video script was written and rewritten with no skills loaded, and the quality suffered badly. Nothing blocked them; they were simply not used.
 
-## Design and website work
+## Design work (websites, apps, dashboards, any interface)
 
-- `design:impeccable` is the design engine, with `design:taste-skill` (`design-taste-frontend`) alongside it for aesthetic direction. For anything substantial, use the `ui-expert` agent, which runs impeccable itself. Quick design tasks can use the skill directly.
+- `design:impeccable` is the only design engine, for every kind of interface. For anything substantial, use the `ui-expert` agent, which runs impeccable itself. Quick design tasks can use the skill directly.
 - `frontend-design` is a fallback only; do not layer it on top of impeccable, because the two give conflicting direction. For the same reason, do not use the retired design skills: `design-system`, `redesign-skill`, `soft-skill`, `frontend-design-extensions`, `unslop-react-design`, `brutalist-skill`, `minimalist-skill`, `design-aesthetics`.
 - A project's own `DESIGN.md` or `PRODUCT.md` wins over generic defaults.
 - Load `misc:frontend-quality-gates` whenever building, reviewing or shipping a website, app, page or UI component, and whenever running the `quality-check` agent. Its gates are mandatory before release.
