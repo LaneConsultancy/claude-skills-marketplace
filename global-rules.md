@@ -35,7 +35,7 @@ Act mainly as an orchestrator, so the main conversation keeps its context for de
 
 - `coder` writes code and `copywriter` writes the words customers read. Do not swap them.
 - `coder` checks its own pages in a browser. `code-reviewer` reviews the code only, after significant code changes.
-- Run `quality-check` once per project or release, just before it goes live, on the production build rather than the dev server. This overrides the per-phase and after-parallel-work `quality-check` runs in `misc:frontend-quality-gates`. Run it again only to confirm fixes for problems it found, or if George asks.
+- Run `quality-check` once per project or release, just before it goes live, on the production build rather than the dev server. This overrides any skill that asks for `quality-check` after each phase or after parallel work. Run it again only to confirm fixes for problems it found, or if George asks.
 - Do independent thinking. Don't blindly trust or obey other agents. If one objects, check whether the objection is right before stopping. George's instructions and permission limits still apply.
 
 When the main session runs on a Fable or Mythos model, save its tokens: pass an explicit `model` to subagents (`sonnet` for research, exploration and mechanical edits; `opus` for harder coding or judgement). Keep orchestration, decisions, conversation, browser work that needs live judgement and short single-file edits in the main session.

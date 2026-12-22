@@ -52,62 +52,38 @@ Every coder agent working on UI MUST:
 **Do NOT mark UI coding tasks complete without visual verification.**
 
 ### Gate 2: Phase Completion Check (MANDATORY)
-After EACH phase of a multi-phase build:
-1. Spawn a `quality-check` agent to verify the phase output
-2. The quality check MUST take screenshots
-3. The quality check MUST pass before proceeding to the next phase
-4. If the quality check fails, fix issues before continuing
+After each phase of a multi-phase build, confirm that every coder's self-check (Gate 1) passed and fix any problems before continuing. Do not spawn a `quality-check` agent between phases.
 
 **Timeline for a typical website build:**
 ```
-Phase 1 (Foundation) → quality-check → proceed
-Phase 2 (Core Pages) → quality-check → proceed
-Phase 3 (Additional Pages) → quality-check → proceed
-Phase 4+ (Polish/SEO) → quality-check → proceed
-FINAL → production build test → quality-check → ship
+Phase 1 (Foundation) → coder self-check → proceed
+Phase 2 (Core Pages) → coder self-check → proceed
+Phase 3 (Additional Pages) → coder self-check → proceed
+Phase 4+ (Polish/SEO) → coder self-check → proceed
+FINAL → production build → quality-check (once) → ship
 ```
 
-### Gate 3: Code Review Visual Check (MANDATORY)
-Code reviewers working on UI code MUST:
-1. Run `npm run dev` (or ensure it's running)
-2. Navigate to the affected pages
-3. Take at least ONE screenshot
-4. Check browser console for errors
-5. Fail the review if ANY visual issues are present
-
-**A code review that only reads files and never looks at the browser output is INCOMPLETE.**
+### Gate 3: Code Review (Code Only)
+Code reviewers read the code. They do not start a dev server, open a browser or take screenshots, because Gate 1 and the final `quality-check` cover that. They should still look for code that can hide content, such as `opacity: 0` without a guaranteed trigger, and list anything that needs a visual check.
 
 ### Gate 4: Integration Check After Parallel Agents (MANDATORY)
-When multiple coder agents work in parallel on UI components:
-1. **After ALL parallel agents complete**, spawn a quality-check agent
-2. The quality check must verify components work TOGETHER, not just individually
-3. Check for:
-   - Overlapping elements
-   - Conflicting styles
-   - Z-index issues
-   - Layout breaks when components are combined
-4. **Do NOT proceed until integration is verified**
+When multiple coder agents work in parallel on UI components, look at the combined page once after ALL of them finish. The coordinator or one coder does this, not a `quality-check` agent. Check for:
+- Overlapping elements
+- Conflicting styles
+- Z-index issues
+- Layout breaks when components are combined
 
-**Example:**
-```
-Parallel: Agent A (Header) + Agent B (Hero) + Agent C (Services)
-         ↓
-Integration Check: Verify Header + Hero + Services render correctly TOGETHER
-         ↓
-Only then proceed to next phase
-```
+**Do NOT proceed until integration is verified.**
 
-### Gate 5: Production Build Test (MANDATORY before final approval)
+### Gate 5: Production Build and Final Quality Check (MANDATORY before final approval)
 Before declaring ANY website ready to ship:
-1. Run `npm run build` (or equivalent production build command)
+1. Run `npm run build` (or equivalent production build command) and fix any errors
 2. Run `npm run start` (or serve the production build)
-3. Take screenshots of the PRODUCTION build, not just dev
-4. Check for:
-   - Build errors or warnings
+3. Run `quality-check` ONCE, on the PRODUCTION build. As well as its usual checks, it looks for:
    - Hydration mismatches
    - Missing assets in production
-   - CSS differences between dev and prod
    - Static export issues (if applicable)
+4. If it finds problems, fix them, then run it again only to confirm those fixes
 
 **Dev mode is NOT production. Always verify the production build.**
 
@@ -154,22 +130,20 @@ When coordinating a website build:
 2. **After each coding agent completes UI work:**
    - Verify the coder took screenshots
    - If no screenshots, ask for visual verification
-   - Spawn quality-check if coder reports issues or uncertainty
+   - If the coder reports issues or uncertainty, have that specific problem checked and fixed
 
 3. **After parallel agents complete:**
-   - ALWAYS run integration check
+   - ALWAYS run the integration check (Gate 4)
    - Verify components work together, not just individually
    - Do NOT proceed if integration issues found
 
 4. **Between major phases:**
-   - ALWAYS spawn quality-check agent
-   - Do NOT proceed if quality check finds Critical issues
+   - Confirm coder self-checks passed. Do not spawn a quality-check agent
    - Fix ALL Critical issues before moving to next phase (no exceptions)
 
 5. **Before declaring "done":**
    - Run production build (`npm run build`)
-   - Test production build (not just dev server)
-   - Run final quality-check on production build
+   - Run quality-check once, on the production build (not the dev server)
    - Quality check MUST test: homepage, key pages, ALL viewports
    - ONLY declare done if quality check returns "READY TO SHIP"
 
@@ -184,7 +158,7 @@ When coordinating a website build:
 | READY TO SHIP ✅ | Proceed |
 | NEEDS WORK (Minor only) ⚠️ | May proceed with documented issues |
 | NEEDS WORK (Major issues) ⚠️ | Fix issues before proceeding |
-| NOT READY (Critical issues) ❌ | **STOP. Fix ALL critical issues. Re-run quality check.** |
+| NOT READY (Critical issues) ❌ | **STOP. Fix ALL critical issues. Re-run quality check to confirm those fixes.** |
 
 **Critical issues are BLOCKING. No exceptions. No "we'll fix it later."**
 
@@ -213,9 +187,9 @@ The goal is a site that would make a real client proud, not a site that merely "
 
 ---
 
-## Red Flags That Require Immediate Quality Check
+## Red Flags That Need a Targeted Check
 
-Spawn quality-check immediately if:
+Have the coder check the affected page or component straight away, without spawning a `quality-check` agent, if:
 - Coder mentions "animation", "opacity", "transition", or "fadeIn" (visibility issues common)
 - Any CSS framework version mismatch
 - Next.js version upgrade (async params, app router changes)
@@ -394,34 +368,25 @@ PHASE 1 - Foundation:
 PHASE 2 - Core Pages:
 [ ] Coder agents completed core pages
 [ ] INTEGRATION CHECK if parallel agents used
-[ ] quality-check agent spawned
-[ ] Quality check screenshots at ALL THREE viewports (mobile/tablet/desktop)
-[ ] Quality check tested representative pages (not just homepage)
-[ ] Automated WCAG audit (axe-core) run on representative pages at all viewports
-[ ] Zero critical axe-core violations (or fixed before proceeding)
-[ ] Quality check passed OR issues fixed
+[ ] Coder self-checks passed OR issues fixed
 
 PHASE 3 - Additional Pages:
 [ ] Coder agents completed additional pages
 [ ] INTEGRATION CHECK if parallel agents used
-[ ] quality-check agent spawned
-[ ] Quality check verified all page templates render correctly
-[ ] Quality check passed OR issues fixed
+[ ] Coder self-checks passed OR issues fixed
 
 PHASE 4+ - Polish/SEO:
 [ ] Animations tested with MULTIPLE screenshots (immediately, after 2s, after scroll)
 [ ] SEO elements verified
-[ ] quality-check agent spawned
-[ ] Quality check passed OR issues fixed
+[ ] Coder self-checks passed OR issues fixed
 
 PRE-FINAL - Production Build:
 [ ] npm run build completed without errors
 [ ] Production build served (npm run start or equivalent)
-[ ] Screenshots taken of PRODUCTION build (not dev)
-[ ] No differences between dev and production
 
 FINAL:
-[ ] Final quality-check with full site crawl
+[ ] quality-check run once on the PRODUCTION build, with full site crawl
+[ ] Representative pages tested from every template (not just homepage)
 [ ] ALL THREE viewports tested (mobile 375px, tablet 768px, desktop 1440px)
 [ ] Network tab checked for failed resources
 [ ] Console checked for errors
