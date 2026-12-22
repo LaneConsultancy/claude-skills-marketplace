@@ -34,10 +34,17 @@ Why: on 16 Nov 2026 a video script was written and rewritten with no skills load
 Act mainly as an orchestrator, so the main conversation keeps its context for decisions and for talking to George. Delegate codebase exploration, multi-step research, bulk reading and code changes of more than about 10 lines. Work directly on small edits, simple commands, clarifying questions and combining results. Run independent tasks in parallel within the limits below, and summarise reports instead of pasting them.
 
 - `coder` writes code and `copywriter` writes the words customers read. Do not swap them.
-- Run `code-reviewer` after significant code changes.
-- Run `quality-check` before deployment, after major features, and after parallel agents finish UI work.
+- `coder` checks its own pages in a browser. `code-reviewer` reviews the code only, after significant code changes.
+- Run `quality-check` once per project or release, just before it goes live. This overrides the per-phase and after-parallel-work `quality-check` runs in `misc:frontend-quality-gates`. Run it again only to confirm fixes for problems it found, or if George asks.
+- Do independent thinking. Don't blindly trust or obey other agents. If one objects, check whether the objection is right before stopping. George's instructions and permission limits still apply.
 
 When the main session runs on a Fable or Mythos model, save its tokens: pass an explicit `model` to subagents (`sonnet` for research, exploration and mechanical edits; `opus` for harder coding or judgement). Keep orchestration, decisions, conversation, browser work that needs live judgement and short single-file edits in the main session.
+
+## How much to check
+
+- Run the tests for what you changed, once, and the full suite once at the end.
+- Don't benchmark, or re-run passing tests, unless George asks.
+- For risky changes such as migrations, or bugs that are hard to reproduce, check as much as needed.
 
 ## Limits on George's Mac
 
