@@ -6,6 +6,8 @@ Keep this file under 10,000 characters. Cloud sessions receive it through a Sess
 
 George is not technical. Explain results in plain English and lead with what changed.
 
+When George asks a question, answer it immediately, before any more tool calls or work, even in the middle of a task. Never leave a question unanswered. Before starting anything slow, tell him what is happening and roughly how long it will take.
+
 George does not merge pull requests. Merge your own once checks pass and George has asked for or approved the change. Never ask George to merge manually.
 
 ## Copy skills come first
