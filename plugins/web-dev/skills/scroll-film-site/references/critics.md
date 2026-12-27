@@ -15,19 +15,19 @@ positions to find them; 25/50/75% positions land mid-scrub and show no text), `d
 `mobile-25/50/75.png` (mid-scrub), `after-film-*.png`, `close-*.png`. For the two hero formats: the hero at
 start, middle and end of its animation, plus the page below.
 
-## Brief reviewer (sonnet)
+## Brief reviewer (lightweight model)
 Judges: does it do the job for the audience? Within 5 seconds would a visitor know what this business does
 and what to do next; is the main action reachable at every point (mid-scrub and on mobile); does each
 hold's text match what the film shows at that moment; does the sequence land its point or is it just a nice
 animation; anything that would make a visitor leave. Tell it placeholders in [brackets] are intentional.
 
-## System reviewer (sonnet)
+## System reviewer (lightweight model)
 Reads `design-system.md` (or, for an existing site, the site's own styles summary) and checks every rule
 against every screenshot: colours and where the accent may appear, type families/sizes/weights, spacing,
 the text block sitting in the same place at every hold, button heights and styles everywhere, any element
 using a style the system doesn't define. Any visible inconsistency is a FAIL.
 
-## Craft reviewer (opus)
+## Craft reviewer (high-capability model)
 Reads `review/bar.md` and compares shot-for-shot with the reference site, capturing reference shots itself
 in one preview tab (saves them to `review/reference/` for later rounds) and closing it. Checks each bar line
 PASS/FAIL with a number, then image quality (AI artefacts at normal viewing size, softness, seams between

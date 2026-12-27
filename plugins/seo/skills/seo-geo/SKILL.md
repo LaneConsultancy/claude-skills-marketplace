@@ -134,10 +134,10 @@ Check `robots.txt` for these AI crawlers:
 | GPTBot | OpenAI | ChatGPT web search |
 | OAI-SearchBot | OpenAI | OpenAI search features |
 | ChatGPT-User | OpenAI | ChatGPT browsing |
-| ClaudeBot | Anthropic | Codex web features |
+| ClaudeBot | Anthropic | Claude web features |
 | PerplexityBot | Perplexity | Perplexity AI search |
 | CCBot | Common Crawl | Training data (often blocked) |
-| anthropic-ai | Anthropic | Codex training |
+| anthropic-ai | Anthropic | Claude training |
 | Bytespider | ByteDance | TikTok/Douyin AI |
 | cohere-ai | Cohere | Cohere models |
 

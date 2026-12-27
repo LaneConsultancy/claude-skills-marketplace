@@ -41,7 +41,7 @@ Read the comment at the top of `assets/scroll-film.js`. Key points:
 1. Teardown of the reference site into `review/bar.md` (5-8 mechanisms with numbers: words per stop,
    headline/body ratio, type sizes per screen, scroll per beat, background, mobile layout, plus "not to copy").
 2. `ui-expert` (impeccable) builds the page and writes `design-system.md`. Copy comes from the `copywriter`
-   agent with `copywriting:copywriting` then `copywriting:no-ai-slop` loaded.
+   agent with `copywriting` then `no-ai-slop` loaded.
 3. Run the reviewers (critics.md).
 
 ## Starting point B: add to an existing site

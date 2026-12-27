@@ -24,7 +24,7 @@ Use this skill when the user says:
 - Any mention of Hormozi, value equation, above the fold, or CRO in a landing page context
 
 **Don't use for:**
-- Homepage redesign of a multi-page site — use `frontend-design:frontend-design`
+- Homepage redesign of a multi-page site — use `impeccable`
 - General CRO across signup flows, popups, forms — use `form-cro` or `page-cro`
 - SaaS marketing site copy without conversion focus — use `conversion-copywriting`
 
@@ -125,7 +125,7 @@ If the user already has a brief that covers these, skip the interview and confir
 ## FIX Mode (existing landing page)
 
 **Step 1: Fetch the page.**
-- URL → use `mcp__claude-in-chrome__navigate` + `mcp__claude-in-chrome__read_page` or `WebFetch` (load via ToolSearch)
+- URL → use browser automation tools or web fetch
 - Local file → use Read
 - Take a screenshot if the visual layout matters (above-fold density, proof placement, button hierarchy)
 

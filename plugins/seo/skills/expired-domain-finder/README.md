@@ -1,6 +1,6 @@
 # Expired Domain Finder Skill
 
-A comprehensive Claude Code skill for discovering and evaluating expired domains suitable for Private Blog Network (PBN) building.
+A comprehensive agent skill for discovering and evaluating expired domains suitable for Private Blog Network (PBN) building.
 
 ## Quick Start
 
@@ -23,7 +23,7 @@ This skill automates the entire expired domain discovery workflow:
 ## Files in This Skill
 
 ### Main Skill File
-- **SKILL.md** - Complete workflow instructions for Claude to execute
+- **SKILL.md** - Complete workflow instructions for the agent to execute
 
 ### Reference Files
 - **references/domain-scoring.md** - Detailed scoring algorithm and red flag detection
@@ -35,7 +35,7 @@ This skill automates the entire expired domain discovery workflow:
 The skill generates two outputs:
 
 ### 1. CSV Export
-Located in: `/Users/georgelane/.claude/scratchpad/expired-domains-[niche]-[timestamp].csv`
+Located in: `~/.agents/scratchpad/expired-domains-[niche]-[timestamp].csv`
 
 Columns include:
 - Domain name
@@ -71,7 +71,7 @@ Pre-configured keyword lists for:
 - Handyman Services
 - And many more...
 
-Custom niches are also supported - just specify your industry and Claude will adapt.
+Custom niches are also supported - just specify your industry and the agent will adapt.
 
 ## Default Filters
 
@@ -89,14 +89,14 @@ This skill uses the following MCP integrations:
 - **Apify** - For domain discovery (expireddomains.net scrapers)
 - **DataForSEO** - For backlink metrics and anchor text analysis
 
-Make sure these MCP servers are configured in your Claude Code setup.
+Make sure these MCP servers are configured in your MCP setup.
 
 ## Example Usage
 
 ```
 You: find expired domains for heating
 
-Claude: What niche or industry are you targeting? 
+Agent: What niche or industry are you targeting? 
         I see you mentioned "heating" - I'll search for domains 
         related to heating, boilers, and gas engineering.
         
@@ -109,7 +109,7 @@ Claude: What niche or industry are you targeting?
 
 You: continue
 
-Claude: [Executes workflow]
+Agent: [Executes workflow]
         
         Found 47 expired domains for heating
         
@@ -189,6 +189,6 @@ This skill can be extended with:
 
 ---
 
-**Created by**: Claude Code
+**Maintained in**: `~/.agents/skills/expired-domain-finder`
 **Skill Type**: Domain Research & SEO
 **MCP Dependencies**: Apify, DataForSEO

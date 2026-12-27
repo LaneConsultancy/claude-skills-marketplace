@@ -260,7 +260,7 @@ Don't ship to a client without running all 5. Simulation Testing is the one most
 
 ## 6. Key doc URLs
 
-Use when Claude needs to fetch current documentation during a workflow:
+Use when the agent needs to fetch current documentation during a workflow:
 
 - `https://docs.retellai.com/llms.txt` — full doc index
 - `https://docs.retellai.com/general/introduction` — platform overview

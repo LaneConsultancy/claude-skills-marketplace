@@ -8,7 +8,7 @@ description: >
   Sterling Sky Diversity Update, and the December 2025 core-update quality
   overlay. Sourced from references/shared-seo/local-seo-playbook-2026.md.
   Use for UK local businesses alongside (not instead of)
-  claude-seo:seo-local, which handles the general audit mechanics.
+  seo-local, which handles the general audit mechanics.
 user-invokable: true
 argument-hint: "[url]"
 allowed-tools:
@@ -245,7 +245,7 @@ The December 2025 core update extended E-E-A-T expectations beyond YMYL into all
 
 ## AI Search Impact on Local
 
-**Do not duplicate claude-seo:seo-geo analysis.** Provide local-specific AI context and recommend `/seo geo <url>` for full analysis.
+**Do not duplicate seo-geo analysis.** Provide local-specific AI context and recommend `/seo geo <url>` for full analysis.
 
 Key local AI facts:
 - AI Overviews appear on up to 68% of local searches (Whitespark Q2 2025)

@@ -219,7 +219,7 @@ https://www.namecheap.com/domains/registration/results/?domain={domain}
 ```
 
 **File Location:**
-Save to: `/Users/georgelane/.Codex/scratchpad/expired-domains-[niche]-[timestamp].csv`
+Save to: `~/.agents/scratchpad/expired-domains-[niche]-[timestamp].csv`
 
 #### B. Console Summary
 
@@ -245,7 +245,7 @@ Top 10 Recommendations:
 
 [... continue for top 10]
 
-Full results saved to: /Users/georgelane/.Codex/scratchpad/expired-domains-[niche]-[timestamp].csv
+Full results saved to: ~/.agents/scratchpad/expired-domains-[niche]-[timestamp].csv
 
 Summary Statistics:
 - Total domains checked: [X]

@@ -26,7 +26,7 @@ The API response was:
 ## Current Skill Location
 
 ```
-/Users/georgelane/.claude/skills/remove-background/SKILL.md
+~/.agents/skills/remove-background/SKILL.md
 ```
 
 ## Recommended Fix

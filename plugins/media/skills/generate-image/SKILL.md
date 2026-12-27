@@ -31,7 +31,7 @@ python3 ~/.agents/skills/generate-image/scripts/generate_image.py \
   --out public/images/output.png
 ```
 
-(Codex has the same script at `~/.codex/skills/generate-image/scripts/generate_image.py`.)
+(Canonical path across all agents: `~/.agents/skills/generate-image/scripts/generate_image.py`.)
 
 - `--reference path` (repeatable) sends reference images for style, subject or composition. Say in the prompt HOW to use each one.
 - `--aspect-ratio` accepts `1:1`, `3:2`, `2:3`, `16:9`, `9:16`, `4:5` and so on.
@@ -103,7 +103,7 @@ Use grep to search relevant category files. NEVER load entire files into context
 
 ```bash
 # Example: Search for "cyberpunk" in social media posts
-grep -i "cyberpunk" /Users/georgelane/.codex/skills/generate-image/references/social-media-post.json | head -20
+grep -i "cyberpunk" ~/.agents/skills/generate-image/references/social-media-post.json | head -20
 ```
 
 **Step 3: Present Recommendations**
@@ -277,10 +277,10 @@ When invoked, you'll be asked for:
 **For Library/Content modes:**
 ```bash
 # Search example - find cyberpunk avatars
-grep -i "cyberpunk" /Users/georgelane/.codex/skills/generate-image/references/profile-avatar.json
+grep -i "cyberpunk" ~/.agents/skills/generate-image/references/profile-avatar.json
 
 # Search multiple categories
-grep -i "neon" /Users/georgelane/.codex/skills/generate-image/references/social-media-post.json /Users/georgelane/.codex/skills/generate-image/references/profile-avatar.json
+grep -i "neon" ~/.agents/skills/generate-image/references/social-media-post.json ~/.agents/skills/generate-image/references/profile-avatar.json
 ```
 
 **For Custom mode**, use sensible defaults if not specified:
@@ -306,7 +306,7 @@ After saving the image, verify its quality before presenting to the user. This s
 
 #### How It Works
 
-1. **Inspect the saved image** using Codex `view_image` when a visual quality check is needed
+1. **Inspect the saved image** using the image viewer/read tool when a visual quality check is needed
 2. **Evaluate** against the quality rubric below, with special focus on fine physical details
 3. **Decide**: ACCEPT / ACCEPT WITH CAVEAT / REJECT
 4. If REJECT and attempts remain → modify the prompt, delete the failed image, regenerate

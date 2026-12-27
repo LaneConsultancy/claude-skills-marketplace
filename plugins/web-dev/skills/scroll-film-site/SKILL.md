@@ -55,7 +55,7 @@ Set up `<project>/film/`, `<project>/review/`, and the site folder (A) or a bran
 
 ## Phase 4: Words
 - `copywriter` agent writes the stop texts (scroll story) or hero text, AFTER the take is chosen, looking at
-  the actual hold frames. Brief it to load `copywriting:copywriting` then `copywriting:no-ai-slop`; its report
+  the actual hold frames. Brief it to load `copywriting` then `no-ai-slop`; its report
   must start with "Skills loaded:". For B, keep the site's existing headline/buttons unless asked.
 
 ## Phase 5: Build

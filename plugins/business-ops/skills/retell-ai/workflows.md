@@ -2,7 +2,7 @@
 
 Step-by-step browser-driven workflows for common operations. Load a specific workflow when executing it — don't preload the whole file.
 
-All workflows assume claude-in-chrome is available. Every step ends with a screenshot-verify pattern: take screenshot, confirm expected state, report discrepancies.
+All workflows assume browser automation is available. Every step ends with a screenshot-verify pattern: take screenshot, confirm expected state, report discrepancies.
 
 ---
 
@@ -41,7 +41,7 @@ Use when: User has never used Retell AI before.
       --header "Authorization: Bearer <API_KEY>"
     ```
     Replace `<workspace-slug>` with a short slug (e.g., `lane`, `thames`). Replace `<API_KEY>` with the key from step 12.
-14. **Verify MCP.** In Claude Code, run `/mcp` and confirm `retell-<workspace-slug>` appears in the list.
+14. **Verify MCP.** In your MCP client (T3 Code, Codex, or Antigravity), verify `retell-<workspace-slug>` appears in the configured MCP servers.
 15. **Done.** User is ready to build real agents.
 
 ### Troubleshooting
@@ -49,7 +49,7 @@ Use when: User has never used Retell AI before.
 - **Signup hangs on email verification.** Retell sends a verification email — check spam. If no email after 2 min, resend.
 - **KYC form fields missing.** Sometimes the form requires scrolling — check the full page before assuming something's broken.
 - **Web Test Call fails with "No audio".** Check browser mic permissions. Also check `read_console_messages` for WebRTC errors.
-- **MCP install succeeds but `/mcp` doesn't list it.** Restart Claude Code. MCP configs are loaded at session start.
+- **MCP install succeeds but the server is not listed.** Restart your agent session so MCP configs reload.
 
 ---
 
@@ -271,13 +271,13 @@ Use when: User didn't set up MCP during onboarding and wants to now, or is confi
 
 1. **Get API key.** Dashboard → API Keys → "Create Key" (if none exists). Copy the key.
 2. **Pick a name for this MCP entry.** Convention: `retell-<workspace-slug>` (e.g., `retell-lane`, `retell-thames`, `retell-client-acme`). This lets you distinguish multiple workspaces.
-3. **Install via Claude Code CLI:**
+3. **Add the HTTP MCP server to your agent client** (URL `https://retell.stlmcp.com`, header `Authorization: Bearer <API_KEY>`):
    ```bash
    claude mcp add --transport http retell-<workspace-slug> https://retell.stlmcp.com \
      --header "Authorization: Bearer <API_KEY>"
    ```
-4. **Verify.** Run `/mcp` in Claude Code. Confirm the entry appears.
-5. **If Claude Desktop instead**, edit the config file directly:
+4. **Verify.** Confirm `retell-<workspace-slug>` appears in your client's MCP server list.
+5. **Or add directly to your client's JSON MCP config:**
    ```json
    {
      "mcpServers": {
@@ -290,7 +290,7 @@ Use when: User didn't set up MCP during onboarding and wants to now, or is confi
      }
    }
    ```
-6. **Test the MCP.** Ask Claude to list agents or phone numbers via the MCP — confirms the key and connection work.
+6. **Test the MCP.** Ask the agent to list agents or phone numbers via the MCP — confirms the key and connection work.
 
 ### When to use MCP vs. browser
 

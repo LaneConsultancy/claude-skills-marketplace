@@ -5,7 +5,7 @@ description: >
   (Plumber, HVACBusiness, Electrician, etc.), character-exact NAP matching
   against Google Business Profile, and sameAs entity-consolidation strategy
   across GBP, social, and directory listings. Use for UK local-business
-  markup alongside (not instead of) claude-seo:seo-schema, which handles
+  markup alongside (not instead of) seo-schema, which handles
   general Schema.org detection, validation, and generation.
 user-invokable: true
 argument-hint: "[url]"
