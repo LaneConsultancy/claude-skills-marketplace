@@ -1,20 +1,30 @@
 # George Skills Marketplace
 
-Private shared marketplace for Claude and Codex. It currently contains **68 skills** in **11 plugins**.
+Model-agnostic shared skill library and global rules for **Antigravity / Gemini**, **Codex**, **Cursor**, **Hermes**, and any agent supporting `SKILL.md` and `AGENTS.md`.
 
-## Claude
+Currently contains **68 skills** across **11 themed plugins**.
 
-Add this repository as a personal marketplace. Claude Code cloud setup can clone the repository and copy the plugin skills into `~/.claude/skills`.
+## Universal Install (Antigravity / Gemini, Codex, Cursor)
 
-## Codex desktop / CLI
+```bash
+set -euo pipefail
+tmp_dir="$(mktemp -d)"
+git clone --depth 1 https://github.com/LaneConsultancy/claude-skills-marketplace.git "$tmp_dir/skills-marketplace"
+bash "$tmp_dir/skills-marketplace/scripts/install-skills.sh"
+rm -rf "$tmp_dir"
+```
+
+This installs all skills into `~/.agents/skills/`, symlinks them for Antigravity/Gemini and Cursor, and installs the global rules into `~/.agents/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, and `~/.codex/AGENTS.md`.
+
+## Codex Desktop / CLI
 
 `codex plugin marketplace add LaneConsultancy/claude-skills-marketplace`
 
-The native Codex marketplace is at `.agents/plugins/marketplace.json`; the legacy Claude marketplace remains at `.claude-plugin/marketplace.json`.
+The native marketplace manifest lives at `.agents/plugins/marketplace.json`.
 
-## Codex cloud environment
+## Codex Cloud Environment
 
-Use this as both the environment **setup** and **maintenance** script so fresh and cached containers receive the latest skills and global rules:
+Use this as both the environment **setup** and **maintenance** script:
 
 ```bash
 set -euo pipefail
@@ -24,11 +34,11 @@ bash "$tmp_dir/skills-marketplace/scripts/install-codex-cloud.sh"
 rm -rf "$tmp_dir"
 ```
 
-Repository-specific instructions still belong in each repository's checked-in `AGENTS.md`.
+Repository-specific instructions belong in each repository's checked-in `AGENTS.md`.
 
-## Published rules
+## Published Rules
 
-- `global-rules.md`: Claude global rules used by existing SessionStart hooks.
-- `codex-global-rules.md`: Codex global rules installed by the cloud bootstrap.
+- `global-rules.md`: Model-agnostic global rules (source: `~/.agents/AGENTS.md`).
+- `codex-global-rules.md`: Global rules plus Codex subagent model budget (source: `~/.codex/AGENTS.md`).
 
 All generated content passes a secret-scan gate before commit and push.
