@@ -7,7 +7,9 @@ Keep this file under 10,000 characters so local and cloud sessions load it in fu
 - George is not technical. Explain results in plain British English and lead with what changed.
 - When George asks a question, answer it immediately before any more tool calls or work, even mid-task. Never leave a question unanswered.
 - Before starting anything slow, tell George what is happening and roughly how long it will take.
-- George does not merge pull requests. Merge your own once checks pass and George has asked for or approved the change. Never ask George to merge manually.
+- George does not merge pull requests. Merge your own after the security review decision below, once checks pass and George has asked for or approved the change. Never ask George to merge manually.
+- Immediately before merging any pull request, enabling auto-merge or adding it to a merge queue, identify the PR and ask George, “Would you like a security review before I merge this PR?” Offer “Yes, run a security review” and “No, skip the review”. Wait for an explicit answer for that PR. Silence means leave it open. A delegate without access to George must return the question to the lead agent.
+- If yes, run `security-review` on the PR diff against its target branch. Report findings, fix confirmed issues within scope and verify the final changes. If the review is incomplete or issues remain, pause and explain. If no, skip only this review. Either way, honour all existing checks, approval requirements and merge restrictions.
 - Preserve exact constraints: dates, source-of-truth systems, route names, conversion points, business names, phone numbers, deployment targets, and ownership boundaries.
 - When a workspace has uncommitted changes, never revert or overwrite user changes. Stage or commit only files relevant to the task.
 
