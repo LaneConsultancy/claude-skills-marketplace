@@ -2,7 +2,7 @@
 
 Model-agnostic shared skill library and global rules for **Antigravity / Gemini**, **Codex**, **Cursor**, **Hermes**, and any agent supporting `SKILL.md` and `AGENTS.md`.
 
-Currently contains **68 skills** across **11 themed plugins**.
+Currently contains **69 skills** across **11 themed plugins**.
 
 ## Universal Install (Antigravity / Gemini, Codex, Cursor)
 
